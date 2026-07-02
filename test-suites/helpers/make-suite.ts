@@ -23,11 +23,7 @@ import {
   Faucet,
   getFaucet,
 } from '@aave/deploy-v3';
-import { HardhatRuntimeEnvironment } from 'hardhat/types';
-import { getTenderlyNetwork, usingTenderly } from '../../helpers/tenderly-utils';
 import { tEthereumAddress } from '../../helpers/types';
-
-declare var hre: HardhatRuntimeEnvironment;
 
 export interface SignerWithAddress {
   signer: Signer;
@@ -175,20 +171,10 @@ export async function initializeMakeSuite() {
 }
 
 const setSnapshot = async () => {
-  const tenderlyNetwork = getTenderlyNetwork();
-  if (usingTenderly() && tenderlyNetwork) {
-    setHardhatSnapshotId((await tenderlyNetwork.getHead()) || '0x1');
-    return;
-  }
   setHardhatSnapshotId(await evmSnapshot());
 };
 
 const revertHead = async () => {
-  const tenderlyNetwork = getTenderlyNetwork();
-  if (usingTenderly() && tenderlyNetwork) {
-    await tenderlyNetwork.setHead(HardhatSnapshotId);
-    return;
-  }
   await evmRevert(HardhatSnapshotId);
 };
 
