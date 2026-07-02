@@ -1,7 +1,7 @@
 # Neverland Lending Core
 
 <p>
-  <a href="./README.md"><img src="https://img.shields.io/badge/Neverland%20Lending-v1.0.0%20%C2%B7%20Upstream%20Aave%20core--v3%20v1.19.3%20%C2%B7%20Node%2022%20%C2%B7-192170?style=for-the-badge" alt="Neverland Lending v1.0.0 - Aave core-v3 v1.19.3 - Node 22"/></a>
+  <a href="./README.md"><img src="https://img.shields.io/badge/Neverland%20Lending-v1.1.0%20%C2%B7%20Upstream%20Aave%20core--v3%20v1.19.3%20%C2%B7%20Node%2022%20%C2%B7-192170?style=for-the-badge" alt="Neverland Lending v1.1.0 - Aave core-v3 v1.19.3 - Node 22"/></a>
 </p>
 
 Core Solidity contracts and generated TypeScript bindings for the Neverland lending protocol.

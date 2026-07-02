@@ -17,7 +17,7 @@ const requiredExportKeys = [
   './dist/*',
   './package.json',
 ];
-const requiredRuntimeDependencies = ['eth-sig-util', 'ethereumjs-util', 'ethers'];
+const requiredRuntimeDependencies = ['ethers'];
 
 const tokenChecks = [
   {

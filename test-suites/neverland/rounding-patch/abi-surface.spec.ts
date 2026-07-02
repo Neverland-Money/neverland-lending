@@ -99,6 +99,9 @@ describe('Neverland rounding patch ABI surface', () => {
     expect(repoFile('contracts/protocol/tokenization/VariableDebtToken.sol')).to.match(
       /uint256\s+public\s+constant\s+DEBT_TOKEN_REVISION\s*=\s*0x2\s*;/
     );
+    expect(repoFile('contracts/protocol/pool/PoolConfigurator.sol')).to.match(
+      /uint256\s+public\s+constant\s+CONFIGURATOR_REVISION\s*=\s*0x2\s*;/
+    );
 
     expect(upstreamFile('contracts/protocol/tokenization/AToken.sol')).to.match(
       /uint256\s+public\s+constant\s+ATOKEN_REVISION\s*=\s*0x1\s*;/
@@ -160,6 +163,7 @@ describe('Neverland rounding patch ABI surface', () => {
       ['contracts/protocol/tokenization/AToken.sol', 'AToken'],
       ['contracts/protocol/tokenization/VariableDebtToken.sol', 'VariableDebtToken'],
       ['contracts/protocol/pool/Pool.sol', 'Pool'],
+      ['contracts/protocol/pool/PoolConfigurator.sol', 'PoolConfigurator'],
     ]) {
       expect(
         normalizeStorageLayout(localBuildOutput(relativePath, name).storageLayout),
