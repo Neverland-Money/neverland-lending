@@ -72,9 +72,7 @@
     "prepublishOnly": "npm run verify:package"
   },
   "dependencies": {
-    "eth-sig-util": "3.0.1",
-    "ethereumjs-util": "7.1.5",
-    "ethers": "5.7.2"
+    "ethers": "5.8.0"
   },
   "devDependencies": {
     "@aave/core-v3": "1.19.3",
@@ -83,7 +81,6 @@
     "@ethersproject/bignumber": "5.8.0",
     "@nomicfoundation/hardhat-chai-matchers": "1.0.5",
     "@nomicfoundation/hardhat-toolbox": "2.0.2",
-    "@tenderly/hardhat-tenderly": "1.1.0-beta.5",
     "@types/chai": "4.3.20",
     "@types/lowdb": "1.0.15",
     "@types/node": "22.19.19",
@@ -94,15 +91,11 @@
     "hardhat-dependency-compiler": "1.2.1",
     "hardhat-deploy": "0.11.45",
     "husky": "8.0.3",
-    "jsondiffpatch": "0.4.1",
     "lint-staged": "13.1.0",
     "prettier": "2.8.4",
     "prettier-plugin-solidity": "1.1.3",
     "solidity-coverage": "0.8.17",
     "ts-node": "10.9.2",
-    "tslint": "6.1.2",
-    "tslint-config-prettier": "1.18.0",
-    "tslint-plugin-prettier": "2.3.0",
     "typescript": "4.9.5"
   },
   "author": "Neverland",
@@ -118,6 +111,62 @@
     "Catalyst <catalyst@neverland.money>"
   ],
   "license": "BUSL-1.1",
+  "overrides": {
+    "@ethersproject/bignumber": {
+      "bn.js": "5.2.4"
+    },
+    "@ethersproject/providers": {
+      "ws": "8.21.0"
+    },
+    "@ethersproject/signing-key": {
+      "bn.js": "5.2.4"
+    },
+    "@nomiclabs/hardhat-etherscan": {
+      "undici": "6.27.0"
+    },
+    "base-x": "3.0.11",
+    "cipher-base": "1.0.7",
+    "elliptic": {
+      ".": "6.6.1",
+      "bn.js": "4.12.4"
+    },
+    "ethjs-unit": {
+      "bn.js": "4.12.4"
+    },
+    "glob@5.0.15": {
+      "minimatch": "3.1.4"
+    },
+    "glob@7.1.7": {
+      "minimatch": "3.1.4"
+    },
+    "glob@7.2.0": {
+      "minimatch": "3.1.4"
+    },
+    "hardhat-deploy": {
+      "axios": "1.18.1"
+    },
+    "hardhat": {
+      "undici": "6.27.0",
+      "uuid": "11.1.1",
+      "ws": "7.5.11"
+    },
+    "hash.js": "1.1.7",
+    "mocha": {
+      "serialize-javascript": "7.0.7"
+    },
+    "number-to-bn": {
+      "bn.js": "4.12.4"
+    },
+    "pbkdf2": "3.1.6",
+    "recursive-readdir": {
+      "minimatch": "3.1.4"
+    },
+    "secp256k1": "4.0.4",
+    "sha.js": "2.4.12",
+    "solc": {
+      "tmp": "0.2.7"
+    }
+  },
   "keywords": [
     "neverland",
     "monad",

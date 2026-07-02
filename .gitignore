@@ -10,6 +10,7 @@ build/
 .idea
 /types
 contracts/hardhat-dependency-compiler
+*.tgz
 
 deployed-contracts.json
 

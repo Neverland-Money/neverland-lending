@@ -1,6 +1,4 @@
 import { ethers } from 'ethers';
-import { signTypedData_v4 } from 'eth-sig-util';
-import { fromRpcSig, ECDSASignature } from 'ethereumjs-util';
 import { tEthereumAddress, tStringTokenSmallUnits } from './types';
 import { impersonateAccountsHardhat } from './misc-utils';
 import { HardhatRuntimeEnvironment } from 'hardhat/types';
@@ -10,6 +8,12 @@ declare var hre: HardhatRuntimeEnvironment;
 
 const IERC20_DETAILED_ARTIFACT =
   'contracts/dependencies/openzeppelin/contracts/IERC20Detailed.sol:IERC20Detailed';
+
+export type ECDSASignature = {
+  v: number;
+  r: string;
+  s: string;
+};
 
 export const convertToCurrencyDecimals = async (tokenAddress: tEthereumAddress, amount: string) => {
   const { abi } = await hre.artifacts.readArtifact(IERC20_DETAILED_ARTIFACT);
@@ -63,12 +67,17 @@ export const buildPermitParams = (
 
 export const getSignatureFromTypedData = (
   privateKey: string,
-  typedData: any // TODO: should be TypedData, from eth-sig-utils, but TS doesn't accept it
+  typedData: any // TODO: should be TypedData, but TS doesn't accept the mixed permit/delegation shapes
 ): ECDSASignature => {
-  const signature = signTypedData_v4(Buffer.from(privateKey.substring(2, 66), 'hex'), {
-    data: typedData,
-  });
-  return fromRpcSig(signature);
+  const { EIP712Domain: _domainType, ...messageTypes } = typedData.types;
+  const digest = ethers.utils._TypedDataEncoder.hash(
+    typedData.domain,
+    messageTypes,
+    typedData.message
+  );
+  const signature = new ethers.utils.SigningKey(privateKey).signDigest(digest);
+  const { v, r, s } = ethers.utils.splitSignature(signature);
+  return { v, r, s };
 };
 
 export const buildDelegationWithSigParams = (

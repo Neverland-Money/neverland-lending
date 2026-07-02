@@ -24,7 +24,7 @@ import {
   getFaucet,
 } from '@aave/deploy-v3';
 import { HardhatRuntimeEnvironment } from 'hardhat/types';
-import { usingTenderly } from '../../helpers/tenderly-utils';
+import { getTenderlyNetwork, usingTenderly } from '../../helpers/tenderly-utils';
 import { tEthereumAddress } from '../../helpers/types';
 
 declare var hre: HardhatRuntimeEnvironment;
@@ -175,16 +175,18 @@ export async function initializeMakeSuite() {
 }
 
 const setSnapshot = async () => {
-  if (usingTenderly()) {
-    setHardhatSnapshotId((await hre.tenderlyNetwork.getHead()) || '0x1');
+  const tenderlyNetwork = getTenderlyNetwork();
+  if (usingTenderly() && tenderlyNetwork) {
+    setHardhatSnapshotId((await tenderlyNetwork.getHead()) || '0x1');
     return;
   }
   setHardhatSnapshotId(await evmSnapshot());
 };
 
 const revertHead = async () => {
-  if (usingTenderly()) {
-    await hre.tenderlyNetwork.setHead(HardhatSnapshotId);
+  const tenderlyNetwork = getTenderlyNetwork();
+  if (usingTenderly() && tenderlyNetwork) {
+    await tenderlyNetwork.setHead(HardhatSnapshotId);
     return;
   }
   await evmRevert(HardhatSnapshotId);
